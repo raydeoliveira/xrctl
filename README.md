@@ -6,6 +6,15 @@ Clean-room C17 CLI and stdio MCP server for XREAL, VITURE, Rokid, and RayNeo AR 
 
 `xrctl` compiles to a **145,360-byte (~142 KB)** stripped Mach-O `arm64` binary with **4.5 ms** average `--version` cold start and zero third-party runtime dependencies.
 
+## Try Free Without Physical Glasses
+
+```bash
+brew install raydeoliveira/tap/xrctl
+xrctl probe --fixture xreal-air --json
+```
+
+Exercises the offline fixture profile (`xreal-air`, `0x3318:0x0424`) and returns structured capabilities without touching USB hardware.
+
 ## What It Does / What It Does Not Do
 
 | Capability | Supported | Notes / Limits |
