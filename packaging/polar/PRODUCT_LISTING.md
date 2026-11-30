@@ -5,31 +5,48 @@
 ---
 
 ## Product Title
-**xrctl Pro — Unified 4-Vendor AR Glasses CLI & 1000Hz IMU Controller (macOS / Linux)**
+**xrctl Pro — AR Glasses Display Control and IMU CLI (macOS / Linux)**
 
 ## Price & Billing Model
 - **$19 USD** — One-time purchase (Perpetual License, v0.x updates included, up to 3 personal machines).
-- **Free Core Tier** included in the same binary (`probe`, `profiles`, `status`, `wear`, `restore`, `--dry-run`, and read-only MCP tools).
+- **Free tier** in the same binary: every command against `--fixture` or `--sim` (no hardware is touched, so everything can be tried before buying), plus live `probe`, `profiles`, `status`, `wear`, `restore`, `confirm`, `--dry-run` and the read-only MCP tools.
 
 ## Summary
-Control XREAL (Air, Air 2 Pro, One), VITURE (One, Pro, Luma), Rokid (Air, Max), and RayNeo (Air 2/3S) AR glasses from one zero-dependency C17 CLI and stdio MCP server: 2D/3D SBS switching with 15-second auto-revert, electrochromic lens tint, 60/90/120Hz refresh rate, wear sensor state, and 1000Hz 6DoF/9DoF quaternion IMU telemetry.
+One zero-dependency C17 CLI and stdio MCP server for XREAL, VITURE, Rokid and RayNeo AR glasses: 2D/3D SBS switching that reads the mode back and reverts to 2D on timeout, signal or apply error (TTY prompt, or a detached `--confirm-timeout` watchdog for agents and scripts), electrochromic tint, 60/90/120 Hz refresh, brightness, wear sensor and IMU telemetry. **Nothing has been verified on physical glasses**; see the support matrix below.
 
-## Free Core vs. Pro Comparison
+## Per-PID Support Matrix (from `xrctl profiles`)
 
-| Feature | Free Core | Pro ($19 one-time) |
+| Vendor | PID | Link | Model | Support | Commands |
+|---|---|---|---|---|---|
+| xreal | 0420 | usb-hid | XREAL Light | unverified | status, mode, refresh, brightness, imu, wear |
+| xreal | 0424 | usb-hid | XREAL Air | unverified | status, mode, refresh, brightness, imu, wear |
+| xreal | 0428 | usb-hid | XREAL Air 2 | unverified | status, mode, refresh, brightness, imu, wear |
+| xreal | 0432 | usb-hid | XREAL Air 2 Pro | unverified | status, mode, tint, refresh, brightness, imu, wear |
+| xreal | 0432 | tcp | XREAL One | unverified | status, mode, tint, refresh, brightness, imu, wear |
+| viture | 1011 | usb-hid | VITURE One | unverified | status, mode, tint, refresh, brightness, wear |
+| viture | 1015 | usb-hid | VITURE One Lite | unverified | status, mode, refresh, brightness, wear |
+| viture | 1019 | usb-hid | VITURE Pro XR | unverified | status, mode, tint, refresh, brightness, wear |
+| rokid | 162f | usb-hid | Rokid Max | unverified | imu, wear |
+| rokid | 2002 | usb-hid | Rokid Max 2 | unverified | imu, wear |
+| rayneo | af50 | usb-hid | RayNeo Air 2 | unverified | imu |
+| rayneo | 0100 | usb-hid | RayNeo Air 2s | unverified | imu |
+
+`verified` would mean tested on that model; no row is. An unknown XREAL or VITURE PID gets `status` only; an unknown Rokid or RayNeo PID is `probe-only`. Any command outside a row's list exits `3` before a byte is sent.
+
+## Free vs. Pro
+
+| Feature | Free | Pro ($19 one-time) |
 |---|---|---|
-| `probe` & `status` (USB-HID + XREAL One TCP `169.254.2.1:52999`) | Included | Included |
-| `profiles` (4-vendor capability & protocol DB) | Included | Included |
-| `wear` (IR proximity / IMU wear sensor) | Included | Included |
-| `mode --dry-run` & `restore` (rollback to `2d`) | Included | Included |
-| `mcp` read-only & `dry_run: true` tools | Included | Included |
-| `mode` live 2D/3D SBS write + 15s `sigaction` rollback | — | Included |
-| `tint` electrochromic lens control (`clear`/`mid`/`dark`/`opaque` / `0..100`) | — | Included |
-| `refresh` (`60`/`90`/`120` Hz) & `brightness` (`0..100`) writes | — | Included |
-| `imu` 1000Hz O(1) ring buffer & quaternion JSONL stream | — | Included |
-| `mcp` live write tools (`dry_run: false`) | — | Included |
+| Every command with `--fixture <name>` or `--sim` | Included | Included |
+| `probe`, `status`, `profiles`, `wear` on live glasses | Included | Included |
+| `restore` (always ends in 2D) and `confirm` (keep a pending 3D switch) | Included | Included |
+| `--dry-run` for every write; MCP read-only tools and `dry_run: true` | Included | Included |
+| Live `mode` 2D/3D SBS with readback and auto-revert | — | Included |
+| Live `tint`, `refresh` (`60`/`90`/`120` Hz), `brightness` (`0..100`) with readback | — | Included |
+| Live `imu` (JSONL stream at the profile rate) | — | Included |
+| MCP live write tools (`dry_run: false`) | — | Included |
 
 ## Requirements & Honest Limits
-- **OS & Architecture**: macOS arm64 (IOKit HID + POSIX TCP) and Linux/SteamOS (`hidraw` + POSIX TCP).
-- **Permissions**: macOS HID access requires Input Monitoring permission if denied by TCC (`exit 4`); Linux `hidraw` requires `udev` user access (`MODE="0660", TAG+="uaccess"`). No kernel extensions or proprietary vendor SDKs required.
-- **Hardware Verification Note**: Because no physical AR glasses are attached to the build host and firmware revisions vary across models, wire codecs, state machines, 15s `sigaction` rollback, loopback TCP framing, and 4-vendor fixtures are verified in hardware-free ASan/UBSan test suites on Apple Silicon macOS; live USB-HID (`IOKit`/`hidraw`) and physical device exchanges await validation with attached hardware. Always preview with `--dry-run` first; 14-day refund policy applies if a specific firmware revision behaves unexpectedly.
+- **OS & Architecture**: macOS arm64 (IOKit HID + POSIX TCP). The Linux/SteamOS `hidraw` adapter compiles with the same checks but this release was only run on macOS.
+- **Permissions**: macOS HID access needs the Input Monitoring permission when TCC denies it (exit `4`); Linux `hidraw` needs `udev` user access (`MODE="0660", TAG+="uaccess"`). No kernel extensions or vendor SDKs.
+- **Hardware verification**: no physical glasses were attached to the build host. Wire codecs, the safety state machine, the detached watchdog and the licence flow are tested against binary fixtures, a simulator, a loopback XREAL One TCP mock, interposed HID seams and a loopback licence server under ASan/UBSan. Preview with `--dry-run` or `--fixture` first; the 14-day refund policy applies if a model or firmware revision behaves unexpectedly.

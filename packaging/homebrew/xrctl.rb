@@ -1,13 +1,21 @@
 class Xrctl < Formula
-  desc "Control AR glasses display modes and read motion sensors via CLI or MCP"
+  desc "Inspect XREAL and Rokid AR glasses, display modes and IMU sensors"
   homepage "https://github.com/raydeoliveira/xrctl"
-  url "https://github.com/raydeoliveira/xrctl/releases/download/v0.1.0/xrctl-0.1.0-macos-arm64.tar.gz"
-  version "0.1.0"
-  sha256 "0d9dca7be08825a470fbdf4760da2b99cb23bd4bcc78565b25c50b12b91f7df0"
+  version "0.2.0"
   license :cannot_represent
 
-  depends_on arch: :arm64
-  depends_on macos: :sonoma
+  on_macos do
+    depends_on arch: :arm64
+    depends_on macos: :sonoma
+    url "https://github.com/raydeoliveira/xrctl/releases/download/v0.2.0/xrctl-0.2.0-macos-arm64.tar.gz"
+    sha256 "6626d6154b4280a9fb6dc50c3c956e41b64ab2b7eb051bfb46a1911a1227a3ca"
+  end
+
+  on_linux do
+    depends_on arch: :x86_64
+    url "https://github.com/raydeoliveira/xrctl/releases/download/v0.2.0/xrctl-0.2.0-linux-x86_64.tar.gz"
+    sha256 "88209ceec3e8db93ec3ce744c3fe788e4dd8df9109cd56c9338c724a926d484a"
+  end
 
   def install
     bin.install "xrctl"
@@ -15,7 +23,7 @@ class Xrctl < Formula
   end
 
   test do
-    assert_match "xrctl 0.1.0", shell_output("#{bin}/xrctl --version")
+    assert_match "xrctl 0.2.0", shell_output("#{bin}/xrctl --version")
     describe_json = shell_output("#{bin}/xrctl --describe")
     assert_match "\"schema_version\":1", describe_json
     assert_match "0x3318", shell_output("#{bin}/xrctl profiles --vendor xreal --json")

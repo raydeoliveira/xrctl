@@ -5,5 +5,6 @@ Report security vulnerabilities privately via GitHub Security Advisories on `htt
 
 ## Security & Hardware Safety Model
 - **C17 memory safety**: Compiled with `-Wall -Wextra -Werror -Wpedantic -Wshadow -Wconversion` and tested under AddressSanitizer and UndefinedBehaviorSanitizer (`make test`).
-- **Bounded buffers**: All HID reports, link-local TCP frames (`169.254.2.1:52999`), and IMU ring buffers use fixed-capacity bounds and explicit length validation.
-- **Rollback safety**: 2D/3D SBS mode transitions enforce pre-change snapshots and non-restarting `sigaction` timed auto-revert back to `2d`.
+- **Bounded buffers**: HID reports and IMU ring buffers have fixed capacity; link-local TCP replies (`169.254.2.1:52999`) are read into a buffer sized from the frame header and limited to 4..65536 bytes; JSON input and output are limited to 1 MiB and must be valid UTF-8.
+- **Rollback safety**: 2D/3D SBS mode transitions keep the first pre-change snapshot, read the mode back, hold INT/TERM/HUP/QUIT until any rollback has returned, and auto-revert to `2d` (TTY prompt, or a detached `fork` + `setsid` watchdog for callers without a TTY). Nothing persistent is installed: no LaunchAgent, LaunchDaemon or login item.
+- **Hardware status**: nothing has been verified on physical glasses; see the per-PID matrix in `README.md`.

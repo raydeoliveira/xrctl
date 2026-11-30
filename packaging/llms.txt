@@ -1,11 +1,13 @@
 # xrctl (`xrctl`)
 
-> Clean-room C17 4-vendor AR glasses CLI and stdio MCP server for XREAL, VITURE, Rokid, and RayNeo over USB-HID and XREAL One link-local TCP (`169.254.2.1:52999`).
+> Clean-room C17 CLI and stdio MCP server for XREAL, VITURE, Rokid and RayNeo AR glasses over USB-HID and XREAL One link-local TCP (`169.254.2.1:52999`). Nothing has been verified on physical glasses: every row of the per-PID support matrix is `unverified`.
 
 ## Capabilities
-- **4-Vendor Hardware Control**: `probe`, `profiles`, `status`, `mode` (`2d|3d-sbs|3d-half-sbs` with `lstat` snapshot and 15s `sigaction` auto-revert), `restore`, `tint` (`0..3`/`4..100`/`0%..100%`/`clear|mid|dark|opaque`), `refresh` (`60|90|120`), `brightness` (`0..100`), `wear` sensor, and 1000Hz `imu` Mahony quaternion JSONL stream in an O(1) power-of-2 ring buffer.
-- **AI-Agent Native**: `--describe` JSON capability manifest, `--json` `CLIEnvelope` (`schema_version: 1`), `--from-json -` UNIX composability (`edidsmith | xrctl | depthpipe`), deterministic exit codes (`0..5, 130`), non-TTY `--yes` fail-closed guard, and stdio JSON-RPC 2.0 `xrctl mcp`.
+- **Display control (XREAL, VITURE)**: `mode` (`2d|3d-sbs|3d-half-sbs`) with keep-first snapshot, readback and auto-revert (TTY prompt, or `--confirm-timeout N` detached watchdog cancelled by `xrctl confirm`; `--yes` means no auto-revert), `restore` (always ends in 2d), `tint` (`0..3`/`4..100`/`0%..100%`/`clear|mid|dark|opaque`, tint-capable models only), `refresh` (`60|90|120`), `brightness` (`0..100`).
+- **Sensors**: `imu` (XREAL, Rokid, RayNeo; JSONL `--stream` until `--count`, `--duration-ms` or SIGINT) and `wear` (XREAL, VITURE, Rokid). Commands a device does not implement exit `3` before any byte is sent; `xrctl profiles` prints the per-PID matrix.
+- **AI-agent contract**: `--describe` JSON manifest, `--json` envelope (`schema_version: 1`), `--from-json -` composability, exit codes `0..5` and `130`, 11 annotated MCP tools over `xrctl mcp` (write tools default to `dry_run: true`).
 
 ## Install & Pricing
 - Homebrew: `brew install raydeoliveira/tap/xrctl`
 - Agent Skill: `SKILL.md` (`name: xrctl`) | MCP Manifest: `server.json` (`io.github.raydeoliveira/xrctl`)
+- Free: every command with `--fixture` or `--sim` (no hardware is touched), plus live `probe`, `profiles`, `status`, `wear`, `restore`, `confirm` and `--dry-run`. Pro ($19 one-time via Polar.sh; `-DOSS_EDITION` builds have no licence gate): live `mode`/`tint`/`refresh`/`brightness` writes and live `imu`.
