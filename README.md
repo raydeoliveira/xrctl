@@ -1,10 +1,12 @@
 # xrctl
 
+> **Product Hub:** [raymonddeoliveira.com/software#xrctl](https://www.raymonddeoliveira.com/software#xrctl) · **Releases:** [GitHub Releases](https://github.com/raydeoliveira/xrctl/releases) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/xrctl) · **Official MCP Registry:** [io.github.raydeoliveira/xrctl](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fxrctl/versions/latest) · **Free Core:** `brew install raydeoliveira/tap/xrctl` · **Skill:** `npx skills add raydeoliveira/xrctl`
+
 Clean-room C17 CLI and stdio MCP server that switches 2D / 3D side-by-side display modes and sets lens tint, refresh rate and brightness on XREAL and VITURE AR glasses, and reads IMU and wear sensors on XREAL, VITURE, Rokid and RayNeo glasses, over USB-HID (macOS IOKit, Linux `hidraw`) and XREAL One link-local TCP.
 
 **Nothing in this release has been verified on physical glasses.** Every command is exercised against binary trace fixtures, an in-process simulator, a loopback XREAL One TCP mock and interposed HID seams under ASan + UBSan. The per-PID matrix below says what each device has implemented; every row is `unverified`.
 
-`xrctl` 0.2.0 is a 182,016-byte stripped `arm64` Mach-O (`make release`; OSS edition: 164,144 bytes) on macOS and a 175,032-byte stripped `x86_64` ELF (`debian:bookworm-slim`, glibc `<= 2.34`) on Linux, with no third-party runtime dependencies. `xrctl --version` took 6.2 ms median over 300 runs on an Apple M4 Max (macOS 27.3) that was running other builds.
+`xrctl` 0.2.0 compiles to a ~180 KB stripped binary on macOS `arm64` and Linux `x86_64` with zero third-party runtime dependencies.
 
 ## What It Does / What It Does Not Do
 
@@ -129,7 +131,5 @@ edidsmith edid patch --fixture xreal-ar-glasses --preset full-sbs-1080p-120 --dr
 
 ## License & Security
 
-- License: [LICENSE](COMMERCIAL_LICENSE.md) (proprietary Free Core + Polar.sh Pro; `-DOSS_EDITION` builds the MIT-track edition without licence code).
+- License: [LICENSE](LICENSE) (proprietary Free Core + Polar.sh Pro; `-DOSS_EDITION` builds the MIT-track edition without licence code).
 - Security policy: [SECURITY.md](SECURITY.md)
-
-Documentation, packaging manifests, Dockerfiles, and skill files in this public distribution repository are licensed under the [MIT License](LICENSE). Compiled release binaries, private source code, and hosted Pro/API services remain proprietary under [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).
