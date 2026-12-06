@@ -12,7 +12,7 @@ description: >-
 
 ## Install
 
-The v0.1.0 CLI and MCP bundle run on Apple Silicon with macOS 14 or later. Linux and SteamOS support is source-only. Device profiles and fixtures can be inspected without an attached pair of glasses.
+The v0.2.0 release archive and MCP bundle are for Apple Silicon Macs (tested on macOS 27.3). A release archive for x86_64 Linux is published too; it is tested in Debian containers, not with glasses attached. Device profiles and fixtures can be inspected without an attached pair of glasses.
 
 ```bash
 brew install raydeoliveira/tap/xrctl
