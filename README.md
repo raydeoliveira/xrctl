@@ -131,5 +131,5 @@ edidsmith edid patch --fixture xreal-ar-glasses --preset full-sbs-1080p-120 --dr
 
 ## License & Security
 
-- License: [LICENSE](LICENSE) (proprietary Free Core + Polar.sh Pro; `-DOSS_EDITION` builds the MIT-track edition without licence code).
+- License: proprietary Free Core + Polar.sh Pro; `-DOSS_EDITION` builds the MIT-track edition without licence code. The commercial licence is `COMMERCIAL_LICENSE.md` in the public GitHub repository, where `LICENSE` is the MIT licence for the documentation, manifests and skill files.
 - Security policy: [SECURITY.md](SECURITY.md)
