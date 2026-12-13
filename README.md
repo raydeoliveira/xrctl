@@ -1,5 +1,7 @@
 # xrctl
 
+[![raydeoliveira/xrctl MCP server](https://glama.ai/mcp/servers/raydeoliveira/xrctl/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/xrctl)
+
 > **Product Hub:** [raymonddeoliveira.com/software#xrctl](https://www.raymonddeoliveira.com/software#xrctl) · **Releases:** [GitHub Releases](https://github.com/raydeoliveira/xrctl/releases) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/xrctl) · **Official MCP Registry:** [io.github.raydeoliveira/xrctl](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fxrctl/versions/latest) · **Free Core:** `brew install raydeoliveira/tap/xrctl` · **Skill:** `npx skills add raydeoliveira/xrctl`
 
 Clean-room C17 CLI and stdio MCP server that switches 2D / 3D side-by-side display modes and sets lens tint, refresh rate and brightness on XREAL and VITURE AR glasses, and reads IMU and wear sensors on XREAL, VITURE, Rokid and RayNeo glasses, over USB-HID (macOS IOKit, Linux `hidraw`) and XREAL One link-local TCP.
@@ -7,6 +9,16 @@ Clean-room C17 CLI and stdio MCP server that switches 2D / 3D side-by-side displ
 **Nothing in this release has been verified on physical glasses.** Every command is exercised against binary trace fixtures, an in-process simulator, a loopback XREAL One TCP mock and interposed HID seams under ASan + UBSan. The per-PID matrix below says what each device has implemented; every row is `unverified`.
 
 `xrctl` 0.2.0 compiles to a ~180 KB stripped binary on macOS `arm64` and Linux `x86_64` with zero third-party runtime dependencies.
+
+## Try in 10 Seconds (Zero Hardware Needed)
+
+```sh
+brew install raydeoliveira/tap/xrctl
+xrctl probe --fixture xreal-air --json
+xrctl profiles --vendor xreal --json
+```
+
+Returns the XREAL Air 2 Pro (`3318:0432`) capability matrix and 1000 Hz IMU profile offline with zero attached hardware. To keep the examples handy, star [xrctl on GitHub](https://github.com/raydeoliveira/xrctl).
 
 ## What It Does / What It Does Not Do
 
