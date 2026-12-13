@@ -1,5 +1,10 @@
 # Changelog — xrctl
 
+## 0.2.1
+
+- **MCP `2025-03-26` Tool Metadata & Schema Cleanup**: Upgraded `xrctl mcp` to `protocolVersion: "2025-03-26"`, added `annotations.title` across all 11 tools, removed top-level `oneOf` from `set_xr_tint` (keeping runtime mutual-exclusion between `level` and `percent`), documented every tool parameter (including `fixture`/`sim`), and expanded tool descriptions with return-shape, Pro-licence, and auto-revert details.
+- **macOS Deployment Target Fix**: Rebuilt and shipped with `-mmacosx-version-min=14.0` (`minos 14.0`).
+
 ## 0.2.0
 
 Nothing in this release has been verified on physical glasses. Unless noted, each change below was tested against fixtures, the simulator, a loopback XREAL One TCP mock, interposed HID seams or a loopback licence fake.

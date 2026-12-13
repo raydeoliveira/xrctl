@@ -12,7 +12,7 @@ description: >-
 
 ## Install
 
-The v0.2.0 release archive and MCP bundle are for Apple Silicon Macs (tested on macOS 27.3). A release archive for x86_64 Linux is published too; it is tested in Debian containers, not with glasses attached. Device profiles and fixtures can be inspected without an attached pair of glasses.
+The v0.2.1 release archive and MCP bundle are for Apple Silicon Macs (tested on macOS 27.3). A release archive for x86_64 Linux is published too; it is tested in Debian containers, not with glasses attached. Device profiles and fixtures can be inspected without an attached pair of glasses.
 
 ```bash
 brew install raydeoliveira/tap/xrctl
@@ -87,7 +87,7 @@ edidsmith edid patch --fixture xreal-ar-glasses --preset full-sbs-1080p-120 --dr
 ```
 `ok:false` or `fits:false` upstream exits `2`; explicit CLI flags override piped JSON.
 
-## MCP (`xrctl mcp`, stdio JSON-RPC 2.0, protocol `2024-11-05`)
+## MCP (`xrctl mcp`, stdio JSON-RPC 2.0, protocol `2025-03-26`)
 Tools: `list_xr_profiles`, `probe_xr_glasses`, `get_xr_status`, `read_wear_sensor`, `set_xr_mode`,
 `confirm_xr_mode`, `set_xr_tint`, `set_xr_refresh`, `set_xr_brightness`, `restore_xr_2d`, `sample_xr_imu`.
 Write tools default to `dry_run: true`. A live `set_xr_mode` to 3D arms the same detached auto-revert
