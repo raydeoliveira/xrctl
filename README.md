@@ -73,7 +73,7 @@ xrctl profiles --vendor xreal --json
 brew uninstall xrctl
 ```
 
-Release archives and SHA-256 checksums: [version 0.2.1](https://github.com/raydeoliveira/xrctl/releases/tag/v0.2.1). From source: `make release BUILD_DIR=/tmp/xrctl-build` (add `OSS_EDITION=1` for the OSS edition).
+Release archives and SHA-256 checksums: [version 0.2.2](https://github.com/raydeoliveira/xrctl/releases/tag/v0.2.2). From source: `make release BUILD_DIR=/tmp/xrctl-build` (add `OSS_EDITION=1` for the OSS edition).
 
 ## Quick Start (Human & `--json` Agent Usage)
 
@@ -85,7 +85,7 @@ npx skills add raydeoliveira/xrctl
 
 ```console
 $ xrctl --version --json
-{"schema_version":1,"ok":true,"data":{"name":"xrctl","version":"0.2.1","edition":"commercial","arch":"arm64","platform":"macos-arm64"},"error":null}
+{"schema_version":1,"ok":true,"data":{"name":"xrctl","version":"0.2.2","edition":"commercial","arch":"arm64","platform":"macos-arm64"},"error":null}
 
 $ xrctl probe --fixture xreal-air --json
 {"schema_version":1,"ok":true,"data":{"count":1,"first_vendor":"xreal","first_model":"XREAL Air 2 Pro","display_identity":{"vendor_id_hex":"3318","product_id_hex":"0432","manufacturer_code":"NRL","monitor_name":"XREAL Air 2 Pro","quirk_id":"xreal-air"},"devices":[{"vendor":"xreal","model":"XREAL Air 2 Pro","vendor_id_hex":"3318","product_id_hex":"0432","transport":"usb-hid","support":"unverified","commands":["status","mode","tint","refresh","brightness","imu","wear"],"imu_hz":1000}]},"error":null}

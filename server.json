@@ -3,7 +3,7 @@
   "name": "io.github.raydeoliveira/xrctl",
   "title": "xrctl",
   "description": "4-vendor AR glasses CLI & MCP server for 2D/3D SBS rollback, tint, 120Hz, and 1000Hz IMU.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "websiteUrl": "https://github.com/raydeoliveira/xrctl",
   "repository": {
     "url": "https://github.com/raydeoliveira/xrctl",
@@ -12,9 +12,9 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/raydeoliveira/xrctl/releases/download/v0.2.1/xrctl-0.2.1-macos-arm64.mcpb",
-      "version": "0.2.1",
-      "fileSha256": "03c7a4d1bb320cf2a083186e40f666bea3ccde00048f3e7ef2c1a63c3c31c56d",
+      "identifier": "https://github.com/raydeoliveira/xrctl/releases/download/v0.2.2/xrctl-0.2.2-macos-arm64.mcpb",
+      "version": "0.2.2",
+      "fileSha256": "0c41fcbc138fe27f0d9ab6f337146c82f65be33386a39a5589c11bc56299f885",
       "transport": {
         "type": "stdio"
       },

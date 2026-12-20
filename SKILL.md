@@ -12,7 +12,7 @@ description: >-
 
 ## Install
 
-The v0.2.1 release archive and MCP bundle are for Apple Silicon Macs (tested on macOS 27.3). A release archive for x86_64 Linux is published too; it is tested in Debian containers, not with glasses attached. Device profiles and fixtures can be inspected without an attached pair of glasses.
+The v0.2.2 release archive and MCP bundle are for Apple Silicon Macs (tested on macOS 27.3). A release archive for x86_64 Linux is published too; it is tested in Debian containers, not with glasses attached. Device profiles and fixtures can be inspected without an attached pair of glasses.
 
 ```bash
 brew install raydeoliveira/tap/xrctl

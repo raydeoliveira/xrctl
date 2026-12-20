@@ -1,7 +1,7 @@
 FROM debian:bookworm-slim
 
-ARG XRCTL_VERSION=0.2.1
-ARG XRCTL_LINUX_SHA256=a4a4c80790053fe29f16311025356584abbfb89c0778d4c27cebf167ba5b6927
+ARG XRCTL_VERSION=0.2.2
+ARG XRCTL_LINUX_SHA256=6d7d820f5386f8e445c3ca6f3c3ebfcfe7f20aa4a14e8bea46ed0fcaf85fe4bd
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl \
