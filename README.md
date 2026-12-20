@@ -14,7 +14,7 @@ xrctl mode 3d-sbs --fixture xreal-air --dry-run --json
 
 Look for `wrote: false`. The XREAL fixture (`3318:0432`) reports two 1920 × 1080 views in a **3840 × 1080** full-SBS frame under `target_surface`. Change `3d-sbs` to `3d-half-sbs` in the same dry run and you’ll see 960 pixels per eye across a 1920 × 1080 frame. The simulated refresh rate comes from the profile. Check the actual timing on your host.
 
-If you see a picture twice or the people in it look too thin, check the format first. [Download the offline stereo test](https://github.com/raydeoliveira/glassweave/releases/download/v0.2.3/stereo-check.html), open it in a browser and choose the same format on the glasses. Cover one eye at a time. You should see L with your left eye and R with your right. The page cannot switch the glasses.
+If you see a picture twice or the people in it look too thin, check the format first. [Open the stereo test](https://raydeoliveira.github.io/glassweave/) or [download the offline copy](https://github.com/raydeoliveira/glassweave/releases/download/v0.2.3/stereo-check.html). Choose the same format on the glasses. Cover one eye at a time. You should see L with your left eye and R with your right. The page cannot switch the glasses.
 
 To check an attached model, use `xrctl probe --json`. Look for the device’s `commands` list before planning a switch. The Rokid Max and Max 2 entries implement IMU and wear reads. RayNeo Air 2 and Air 2s implement IMU reads only. For a manual 3D mode, use the controls on the glasses.
 

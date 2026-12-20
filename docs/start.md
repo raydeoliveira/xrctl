@@ -6,6 +6,8 @@
 
 ## 简体中文
 
+[在浏览器中测试 3D 显示效果](https://raydeoliveira.github.io/glassweave/)
+
 在 Apple 芯片 Mac 或 x86_64 Linux 上用 Homebrew 安装。以下命令模拟 XREAL Air 2 Pro 切换到左右格式，不需要连接眼镜或输入许可证密钥。
 
 ```sh
@@ -19,6 +21,8 @@ xrctl mode 3d-sbs --fixture xreal-air --dry-run --json
 <a id="es"></a>
 
 ## Español
+
+[Abrir la prueba 3D en el navegador](https://raydeoliveira.github.io/glassweave/)
 
 Usa Homebrew en un Mac con chip de Apple o en Linux x86_64. Simula el modo 3D lado a lado de las XREAL Air 2 Pro sin conectar gafas ni activar una licencia.
 
@@ -34,6 +38,8 @@ Comprueba que `wrote` sea `false`. En `target_surface`, 3840 × 1080 significa 1
 
 ## Português (Brasil)
 
+[Abrir o teste 3D no navegador](https://raydeoliveira.github.io/glassweave/)
+
 Use o Homebrew em um Mac com chip da Apple ou no Linux x86_64. Simule o modo 3D lado a lado dos óculos XREAL Air 2 Pro sem conectar os óculos nem ativar uma licença.
 
 ```sh
@@ -47,6 +53,8 @@ Confira se `wrote` é `false`. Em `target_surface`, 3840 × 1080 equivale a 1920
 <a id="fr"></a>
 
 ## Français
+
+[Ouvrir le test 3D dans le navigateur](https://raydeoliveira.github.io/glassweave/)
 
 Avec Homebrew sur Mac à puce Apple ou Linux x86_64, simulez le mode 3D côte à côte des XREAL Air 2 Pro sans lunettes ni clé de licence.
 
@@ -62,6 +70,8 @@ Vérifiez que `wrote` vaut `false`. Dans `target_surface`, 3840 × 1080 correspo
 
 ## 日本語
 
+[ブラウザーで3D表示をテストする](https://raydeoliveira.github.io/glassweave/)
+
 Apple シリコン搭載の Mac または x86_64 Linux で Homebrew を使い、XREAL Air 2 Pro の 3D 表示への切り替えをシミュレーションします。グラスもライセンスキーも不要です。
 
 ```sh
@@ -75,6 +85,8 @@ xrctl mode 3d-sbs --fixture xreal-air --dry-run --json
 <a id="de"></a>
 
 ## Deutsch
+
+[3D-Test im Browser öffnen](https://raydeoliveira.github.io/glassweave/)
 
 Mit Homebrew auf einem Mac mit Apple-Chip oder unter Linux x86_64 kannst du den Wechsel der XREAL Air 2 Pro in den 3D-Modus simulieren. Dafür brauchst du weder Brille noch Lizenzschlüssel.
 
@@ -90,6 +102,8 @@ Prüfe, ob `wrote` auf `false` steht und `target_surface` 3840 × 1080 meldet. D
 
 ## Русский
 
+[Открыть 3D-тест в браузере](https://raydeoliveira.github.io/glassweave/)
+
 На Mac с чипом Apple или в Linux x86_64 с Homebrew можно смоделировать переход XREAL Air 2 Pro в режим 3D. Очки и лицензионный ключ для этого не нужны.
 
 ```sh
@@ -104,6 +118,8 @@ xrctl mode 3d-sbs --fixture xreal-air --dry-run --json
 
 ## 한국어
 
+[브라우저에서 3D 표시 테스트하기](https://raydeoliveira.github.io/glassweave/)
+
 Apple Silicon Mac 또는 x86_64 Linux에서 Homebrew를 사용해 XREAL Air 2 Pro의 3D 모드 전환을 시뮬레이션합니다. 안경이나 라이선스 키는 필요하지 않습니다.
 
 ```sh
@@ -117,6 +133,8 @@ xrctl mode 3d-sbs --fixture xreal-air --dry-run --json
 <a id="ar"></a>
 
 ## العربية
+
+[فتح اختبار العرض ثلاثي الأبعاد في المتصفح](https://raydeoliveira.github.io/glassweave/)
 
 استخدم Homebrew على جهاز Mac بمعالج Apple أو على Linux x86_64. تحاكي الأوامر وضع العرض جنبًا إلى جنب في نظارات XREAL Air 2 Pro دون توصيل نظارات أو تفعيل ترخيص.
 
