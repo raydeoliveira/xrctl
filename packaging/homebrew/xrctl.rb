@@ -20,6 +20,7 @@ class Xrctl < Formula
   def install
     bin.install "xrctl"
     doc.install "README.md", "LICENSE", "SECURITY.md", "SKILL.md", "server.json"
+    doc.install "docs" if Dir.exist?("docs")
   end
 
   test do

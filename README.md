@@ -1,24 +1,26 @@
 # xrctl
 
-[![raydeoliveira/xrctl MCP server](https://glama.ai/mcp/servers/raydeoliveira/xrctl/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/xrctl)
+xrctl checks which 3D display and sensor commands are implemented for XREAL, VITURE, Rokid and RayNeo glasses on Apple Silicon Macs and x86_64 Linux, including SteamOS.
 
-> **Product Hub:** [raymonddeoliveira.com/software#xrctl](https://www.raymonddeoliveira.com/software#xrctl) · **Releases:** [GitHub Releases](https://github.com/raydeoliveira/xrctl/releases) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/xrctl) · **Official MCP Registry:** [io.github.raydeoliveira/xrctl](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fxrctl/versions/latest) · **Free Core:** `brew install raydeoliveira/tap/xrctl` · **Skill:** `npx skills add raydeoliveira/xrctl`
+[简体中文](docs/start.md#zh-cn) · [Español](docs/start.md#es) · [Português (Brasil)](docs/start.md#pt-br) · [Français](docs/start.md#fr) · [日本語](docs/start.md#ja) · [Deutsch](docs/start.md#de) · [Русский](docs/start.md#ru) · [한국어](docs/start.md#ko) · [العربية](docs/start.md#ar)
 
-Clean-room C17 CLI and stdio MCP server that switches 2D / 3D side-by-side display modes and sets lens tint, refresh rate and brightness on XREAL and VITURE AR glasses, and reads IMU and wear sensors on XREAL, VITURE, Rokid and RayNeo glasses, over USB-HID (macOS IOKit, Linux `hidraw`) and XREAL One link-local TCP.
-
-**Nothing in this release has been verified on physical glasses.** Every command is exercised against binary trace fixtures, an in-process simulator, a loopback XREAL One TCP mock and interposed HID seams under ASan + UBSan. The per-PID matrix below says what each device has implemented; every row is `unverified`.
-
-`xrctl` 0.2.1 compiles to a ~180 KB stripped binary on macOS `arm64` and Linux `x86_64` with zero third-party runtime dependencies.
-
-## Try in 10 Seconds (Zero Hardware Needed)
+**No model has been verified on physical glasses.** To see what a switch would do, try it with a simulated XREAL Air 2 Pro. You won’t need glasses or a license key.
 
 ```sh
 brew install raydeoliveira/tap/xrctl
 xrctl probe --fixture xreal-air --json
-xrctl profiles --vendor xreal --json
+xrctl mode 3d-sbs --fixture xreal-air --dry-run --json
 ```
 
-Returns the XREAL Air 2 Pro (`3318:0432`) capability matrix and 1000 Hz IMU profile offline with zero attached hardware. To keep the examples handy, star [xrctl on GitHub](https://github.com/raydeoliveira/xrctl).
+Look for `wrote: false`. The XREAL fixture (`3318:0432`) reports two 1920 × 1080 views in a **3840 × 1080** full-SBS frame under `target_surface`. Change `3d-sbs` to `3d-half-sbs` in the same dry run and you’ll see 960 pixels per eye across a 1920 × 1080 frame. The simulated refresh rate comes from the profile. Check the actual timing on your host.
+
+If you see a picture twice or the people in it look too thin, check the format first. [Download the offline stereo test](https://github.com/raydeoliveira/glassweave/releases/download/v0.2.3/stereo-check.html), open it in a browser and choose the same format on the glasses. Cover one eye at a time. You should see L with your left eye and R with your right. The page cannot switch the glasses.
+
+To check an attached model, use `xrctl probe --json`. Look for the device’s `commands` list before planning a switch. The Rokid Max and Max 2 entries implement IMU and wear reads. RayNeo Air 2 and Air 2s implement IMU reads only. For a manual 3D mode, use the controls on the glasses.
+
+[Product page](https://www.raymonddeoliveira.com/software#xrctl) · [Downloads](https://github.com/raydeoliveira/xrctl/releases) · [Agent setup](SKILL.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fxrctl/versions/latest)
+
+[![raydeoliveira/xrctl MCP server](https://glama.ai/mcp/servers/raydeoliveira/xrctl/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/xrctl)
 
 ## What It Does / What It Does Not Do
 
