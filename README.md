@@ -2,7 +2,7 @@
 
 xrctl checks which 3D display and sensor commands are implemented for XREAL, VITURE, Rokid and RayNeo glasses on Apple Silicon Macs and x86_64 Linux, including SteamOS.
 
-[简体中文](docs/start.md#zh-cn) · [Español](docs/start.md#es) · [Português (Brasil)](docs/start.md#pt-br) · [Français](docs/start.md#fr) · [日本語](docs/start.md#ja) · [Deutsch](docs/start.md#de) · [Русский](docs/start.md#ru) · [한국어](docs/start.md#ko) · [العربية](docs/start.md#ar)
+[如何测试 3D 眼镜](docs/start.md#zh-cn) · [Cómo probar tus gafas 3D](docs/start.md#es) · [Como testar seus óculos 3D](docs/start.md#pt-br) · [Comment tester vos lunettes 3D](docs/start.md#fr) · [3D グラスのテスト方法](docs/start.md#ja) · [So testest du deine 3D-Brille](docs/start.md#de) · [Как проверить 3D-очки](docs/start.md#ru) · [3D 안경 테스트 방법](docs/start.md#ko) · [كيفية اختبار نظارات العرض ثلاثي الأبعاد](docs/start.md#ar)
 
 **No model has been verified on physical glasses.** To see what a switch would do, try it with a simulated XREAL Air 2 Pro. You won’t need glasses or a license key.
 
