@@ -18,6 +18,8 @@ If you see a picture twice or the people in it look too thin, check the format f
 
 To check an attached model, use `xrctl probe --json`. Look for the device’s `commands` list before planning a switch. The Rokid Max and Max 2 entries implement IMU and wear reads. RayNeo Air 2 and Air 2s implement IMU reads only. For a manual 3D mode, use the controls on the glasses.
 
+Check your model in the table below before you buy. [xrctl Pro ($19 once)](https://buy.polar.sh/polar_cl_xBuVDUMFZ51noqtr3hX44WD57cnL7LkElA3lL2Hy2Dc) enables live controls and IMU streaming where supported. Rokid and RayNeo have sensor support only.
+
 [Product page](https://www.raymonddeoliveira.com/software#xrctl) · [Downloads](https://github.com/raydeoliveira/xrctl/releases) · [Agent setup](SKILL.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fxrctl/versions/latest)
 
 [![raydeoliveira/xrctl MCP server](https://glama.ai/mcp/servers/raydeoliveira/xrctl/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/xrctl)
@@ -56,6 +58,8 @@ Per-PID support, as printed by `xrctl profiles` (also in `profiles --json`, `--d
 ## Editions and Licence
 
 - `--fixture <name>` and `--sim` never touch hardware and never need a licence: every command can be tried before buying.
+- Have a key? Use the [current GitHub release](https://github.com/raydeoliveira/xrctl/releases/latest) and supply the key privately through `XRCTL_LICENSE_KEY`. Keep it out of prompts and shared configuration files.
+- If you need all four tools, the [$49 Spatial bundle](https://buy.polar.sh/polar_cl_KTtCY3iQC4bzjqp93aC6LCog8UZqzZzuDgkAs3BvF74) includes EdidSmith, xrctl, DepthPipe and GlassWeave. The four individual keys cost $106. StereoWeave is sold separately.
 - Commercial build: live hardware writes (`mode`, `tint`, `refresh`, `brightness`) and live `imu` need a Pro licence (`xrctl license activate --key <KEY>`, exit `5` without one). `probe`, `profiles`, `status`, `wear`, `restore`, `confirm` and `--dry-run` are free.
 - OSS build (`-DOSS_EDITION`): no licence code; everything is available.
 
