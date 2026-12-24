@@ -1,5 +1,16 @@
 # Changelog — xrctl
 
+## 0.2.3
+
+- A licence key in `XRCTL_LICENSE_KEY` that Polar once refused is checked again. Before, a key that Polar had restored kept being rejected without another request to Polar.
+- **xrctl Head Tracker**, the first public build of the Mac app. It sends head angles in OpenTrack's UDP format, from the Mac's camera or from supported glasses, to software on the same Mac.
+
+## 0.2.2
+
+- `xrctl license activate` checks that a Polar key belongs to xrctl before it requests a device seat.
+- `--help` shows the price and the checkout link.
+- If a reader paused while the pipe was full, Ctrl+C could leave `xrctl imu --stream` waiting for output and eventually report `OUTPUT_FAILED`. With the XREAL Air simulator, SIGINT and SIGTERM now stop the stream with complete JSON lines before the reader resumes. A closed pipe still returns exit code 1.
+
 ## 0.2.1
 
 - **MCP `2025-03-26` Tool Metadata & Schema Cleanup**: Upgraded `xrctl mcp` to `protocolVersion: "2025-03-26"`, added `annotations.title` across all 11 tools, removed top-level `oneOf` from `set_xr_tint` (keeping runtime mutual-exclusion between `level` and `percent`), documented every tool parameter (including `fixture`/`sim`), and expanded tool descriptions with return-shape, Pro-licence, and auto-revert details.

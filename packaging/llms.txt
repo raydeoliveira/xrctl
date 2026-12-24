@@ -10,4 +10,4 @@
 ## Install & Pricing
 - Homebrew: `brew install raydeoliveira/tap/xrctl`
 - Agent Skill: `SKILL.md` (`name: xrctl`) | MCP Manifest: `server.json` (`io.github.raydeoliveira/xrctl`)
-- Free: every command with `--fixture` or `--sim` (no hardware is touched), plus live `probe`, `profiles`, `status`, `wear`, `restore`, `confirm` and `--dry-run`. Pro ($19 one-time via Polar.sh; `-DOSS_EDITION` builds have no licence gate): live `mode`/`tint`/`refresh`/`brightness` writes and live `imu`.
+- Free: every command with `--fixture` or `--sim` (no hardware is touched), plus live `probe`, `profiles`, `status`, `wear`, `restore`, `confirm` and `--dry-run`. Pro ($19 one-time via Polar.sh): live `mode`/`tint`/`refresh`/`brightness` writes and live `imu`.

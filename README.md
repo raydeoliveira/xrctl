@@ -20,9 +20,17 @@ To check an attached model, use `xrctl probe --json`. Look for the device’s `c
 
 Check your model in the table below before you buy. [xrctl Pro ($19 once)](https://buy.polar.sh/polar_cl_xBuVDUMFZ51noqtr3hX44WD57cnL7LkElA3lL2Hy2Dc?utm_source=github&utm_medium=listing&utm_campaign=xrctl&utm_content=readme&utm_term=en) enables live controls and IMU streaming where supported. Rokid and RayNeo have sensor support only.
 
-[Product page](https://www.raymonddeoliveira.com/software#xrctl) · [Downloads](https://github.com/raydeoliveira/xrctl/releases) · [Agent setup](SKILL.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fxrctl/versions/latest)
+[Mac head tracker](#xrctl-head-tracker-mac-app) · [Product page](https://www.raymonddeoliveira.com/software#xrctl) · [Downloads](https://github.com/raydeoliveira/xrctl/releases) · [Agent setup](SKILL.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fxrctl/versions/latest)
 
 [![raydeoliveira/xrctl MCP server](https://glama.ai/mcp/servers/raydeoliveira/xrctl/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/xrctl)
+
+## xrctl Head Tracker (Mac app)
+
+Head Tracker follows your head and sends its angles to [OpenTrack](https://github.com/opentrack/opentrack/wiki/UDP-Protocol) or other software that reads OpenTrack's UDP format on the same Mac. Tracking with the Mac's camera is free, and the camera frames stay on the Mac. Reading the motion sensor in supported XREAL, Rokid or RayNeo glasses needs [xrctl Pro ($19 once)](https://buy.polar.sh/polar_cl_xBuVDUMFZ51noqtr3hX44WD57cnL7LkElA3lL2Hy2Dc?utm_source=github&utm_medium=listing&utm_campaign=xrctl&utm_content=readme&utm_term=en).
+
+[Download Head Tracker 0.2.3](https://github.com/raydeoliveira/xrctl/releases/download/v0.2.3/xrctl-Head-Tracker-0.2.3-macos-arm64.zip) (0.9 MB). It needs an Apple Silicon Mac with macOS 14 or later. A demo mode moves the horizon without a camera or glasses. The app sends rotation only and hasn't been tested with physical glasses.
+
+macOS blocks the first launch because the app is not notarized by Apple. Compare the ZIP with its line in `SHA256SUMS.txt`, open the app once, then choose **Open Anyway** under **System Settings → Privacy & Security**.
 
 ## What It Does / What It Does Not Do
 
@@ -60,8 +68,7 @@ Per-PID support, as printed by `xrctl profiles` (also in `profiles --json`, `--d
 - `--fixture <name>` and `--sim` never touch hardware and never need a licence: every command can be tried before buying.
 - Have a key? Use the [current GitHub release](https://github.com/raydeoliveira/xrctl/releases/latest) and supply the key privately through `XRCTL_LICENSE_KEY`. Keep it out of prompts and shared configuration files.
 - If you need all four tools, the [$49 Spatial bundle](https://buy.polar.sh/polar_cl_KTtCY3iQC4bzjqp93aC6LCog8UZqzZzuDgkAs3BvF74?utm_source=github&utm_medium=listing&utm_campaign=spatial-bundle&utm_content=readme&utm_term=en) includes EdidSmith, xrctl, DepthPipe and GlassWeave. The four individual keys cost $106. StereoWeave is sold separately.
-- Commercial build: live hardware writes (`mode`, `tint`, `refresh`, `brightness`) and live `imu` need a Pro licence (`xrctl license activate --key <KEY>`, exit `5` without one). `probe`, `profiles`, `status`, `wear`, `restore`, `confirm` and `--dry-run` are free.
-- OSS build (`-DOSS_EDITION`): no licence code; everything is available.
+- Live hardware writes (`mode`, `tint`, `refresh`, `brightness`) and live `imu` need a Pro licence (`xrctl license activate --key <KEY>`, exit `5` without one). `probe`, `profiles`, `status`, `wear`, `restore`, `confirm` and `--dry-run` are free.
 
 ## Install & Uninstall
 
@@ -73,7 +80,7 @@ xrctl profiles --vendor xreal --json
 brew uninstall xrctl
 ```
 
-Release archives and SHA-256 checksums: [version 0.2.2](https://github.com/raydeoliveira/xrctl/releases/tag/v0.2.2). From source: `make release BUILD_DIR=/tmp/xrctl-build` (add `OSS_EDITION=1` for the OSS edition).
+Release archives and SHA-256 checksums: [version 0.2.3](https://github.com/raydeoliveira/xrctl/releases/tag/v0.2.3).
 
 ## Quick Start (Human & `--json` Agent Usage)
 
@@ -85,7 +92,7 @@ npx skills add raydeoliveira/xrctl
 
 ```console
 $ xrctl --version --json
-{"schema_version":1,"ok":true,"data":{"name":"xrctl","version":"0.2.2","edition":"commercial","arch":"arm64","platform":"macos-arm64"},"error":null}
+{"schema_version":1,"ok":true,"data":{"name":"xrctl","version":"0.2.3","edition":"commercial","arch":"arm64","platform":"macos-arm64"},"error":null}
 
 $ xrctl probe --fixture xreal-air --json
 {"schema_version":1,"ok":true,"data":{"count":1,"first_vendor":"xreal","first_model":"XREAL Air 2 Pro","display_identity":{"vendor_id_hex":"3318","product_id_hex":"0432","manufacturer_code":"NRL","monitor_name":"XREAL Air 2 Pro","quirk_id":"xreal-air"},"devices":[{"vendor":"xreal","model":"XREAL Air 2 Pro","vendor_id_hex":"3318","product_id_hex":"0432","transport":"usb-hid","support":"unverified","commands":["status","mode","tint","refresh","brightness","imu","wear"],"imu_hz":1000}]},"error":null}
@@ -129,7 +136,7 @@ edidsmith edid patch --fixture xreal-ar-glasses --preset full-sbs-1080p-120 --dr
 | `XRCTL_TCP_ENDPOINT=<ipv4>:<port>` | XREAL One control address (default `169.254.2.1:52999`). A host name or missing port exits `2`. |
 | `XRCTL_TCP_IMU_ENDPOINT=<ipv4>:<port>` | XREAL One IMU stream (default: control host, port `52998`, only when the control port is `52999`). |
 | `XRCTL_CONFIG_DIR=<dir>` | Licence cache directory (default `~/.config/xrctl`); `--config-dir` overrides it. |
-| `XRCTL_LICENSE_KEY=<key>` | Commercial build: activates this key on first use (the machine limit applies). |
+| `XRCTL_LICENSE_KEY=<key>` | Activates this key on first use (the machine limit applies). |
 
 ## Exit Codes & CLI Reference
 
@@ -149,5 +156,5 @@ edidsmith edid patch --fixture xreal-ar-glasses --preset full-sbs-1080p-120 --dr
 
 ## License & Security
 
-- License: proprietary Free Core + Polar.sh Pro; `-DOSS_EDITION` builds the MIT-track edition without licence code. The commercial licence is `COMMERCIAL_LICENSE.md` in the public GitHub repository, where `LICENSE` is the MIT licence for the documentation, manifests and skill files.
+- License: proprietary Free Core + Polar.sh Pro. The commercial licence is `COMMERCIAL_LICENSE.md` in the public GitHub repository, where `LICENSE` is the MIT licence for the documentation, manifests and skill files.
 - Security policy: [SECURITY.md](SECURITY.md)

@@ -12,7 +12,7 @@ description: >-
 
 ## Install
 
-The v0.2.2 release archive and MCP bundle are for Apple Silicon Macs (tested on macOS 27.3). A release archive for x86_64 Linux is published too; it is tested in Debian containers, not with glasses attached. Device profiles and fixtures can be inspected without an attached pair of glasses.
+The v0.2.3 release archive and MCP bundle are for Apple Silicon Macs (tested on macOS 27.3). A release archive for x86_64 Linux is published too; it is tested in Debian containers, not with glasses attached. Device profiles and fixtures can be inspected without an attached pair of glasses.
 
 ```bash
 brew install raydeoliveira/tap/xrctl
@@ -71,9 +71,8 @@ xrctl brightness 80 --fixture xreal-air --json
 xrctl imu --fixture xreal-air --count 5 --stream     # JSONL until --count, --duration-ms or SIGINT
 xrctl wear --fixture rokid-max --json
 ```
-Live hardware writes and live `imu` need a Pro licence in the commercial build
-(`xrctl license activate --key <KEY>`); the OSS build has no licence gate. Each write reads the
-state back and exits `1` with `READBACK_MISMATCH` when the device did not apply it.
+Live hardware writes and live `imu` need a Pro licence
+(`xrctl license activate --key <KEY>`). Each write reads the state back and exits `1` with `READBACK_MISMATCH` when the device did not apply it.
 
 ## Environment
 - `XRCTL_TCP_ENDPOINT=<ipv4>:<port>`: XREAL One control address (default `169.254.2.1:52999`); a host name or missing port exits `2`.
