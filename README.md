@@ -30,6 +30,8 @@ Head Tracker follows your head and sends its angles to [OpenTrack](https://githu
 
 [Download Head Tracker 0.2.3](https://github.com/raydeoliveira/xrctl/releases/download/v0.2.3/xrctl-Head-Tracker-0.2.3-macos-arm64.zip) (0.9 MB). It needs an Apple Silicon Mac with macOS 14 or later. A demo mode moves the horizon without a camera or glasses. The app sends rotation only and hasn't been tested with physical glasses.
 
+Homebrew users can run `brew install --cask raydeoliveira/tap/xrctl-head-tracker` instead.
+
 macOS blocks the first launch because the app is not notarized by Apple. Compare the ZIP with its line in `SHA256SUMS.txt`, open the app once, then choose **Open Anyway** under **System Settings → Privacy & Security**.
 
 ## What It Does / What It Does Not Do
