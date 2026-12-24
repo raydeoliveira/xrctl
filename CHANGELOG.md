@@ -1,5 +1,15 @@
 # Changelog — xrctl
 
+## Head Tracker 0.2.4 (Mac app)
+
+This version still includes xrctl 0.2.3.
+
+- The view now follows your head. In 0.2.3 all three axes were reversed unless you used Invert axes.
+- When the camera loses your face, the view stays where it is and continues from there when you turn back. Before, it jumped to the center, and "straight ahead" moved to wherever your head was found again.
+- Camera tracking runs until you press Stop. Before, it ended after 20 seconds without a face.
+- macOS no longer slows the app down while another app covers its window.
+- The app remembers the settings of your last session.
+
 ## 0.2.3
 
 - A licence key in `XRCTL_LICENSE_KEY` that Polar once refused is checked again. Before, a key that Polar had restored kept being rejected without another request to Polar.
