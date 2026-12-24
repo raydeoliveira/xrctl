@@ -8,6 +8,7 @@
 - **AI-agent contract**: `--describe` JSON manifest, `--json` envelope (`schema_version: 1`), `--from-json -` composability, exit codes `0..5` and `130`, 11 annotated MCP tools over `xrctl mcp` (write tools default to `dry_run: true`).
 
 ## Install & Pricing
+- Mac app: Head Tracker sends head angles from the Mac's camera (free) or supported glasses (Pro) as OpenTrack UDP on port 4242, the format X-Plane's HeadTrack plugin reads. `brew install --cask raydeoliveira/tap/xrctl-head-tracker`
 - Homebrew: `brew install raydeoliveira/tap/xrctl`
 - Agent Skill: `SKILL.md` (`name: xrctl`) | MCP Manifest: `server.json` (`io.github.raydeoliveira/xrctl`)
 - Free: every command with `--fixture` or `--sim` (no hardware is touched), plus live `probe`, `profiles`, `status`, `wear`, `restore`, `confirm` and `--dry-run`. Pro ($19 one-time via Polar.sh): live `mode`/`tint`/`refresh`/`brightness` writes and live `imu`.

@@ -30,6 +30,10 @@ Head Tracker follows your head and sends its angles to [OpenTrack](https://githu
 
 [Download Head Tracker 0.2.3](https://github.com/raydeoliveira/xrctl/releases/download/v0.2.3/xrctl-Head-Tracker-0.2.3-macos-arm64.zip) (0.9 MB). It needs an Apple Silicon Mac with macOS 14 or later. A demo mode moves the horizon without a camera or glasses. The app sends rotation only and hasn't been tested with physical glasses.
 
+**In X-Plane** you don't need OpenTrack. The free [HeadTrack plugin](https://github.com/amyinorbit/headtrack) listens on port 4242, which is also Head Tracker's default. Put the plugin in X-Plane's `Resources/plugins` folder. In Head Tracker, choose **Camera**, turn on **Send to OpenTrack** and press **Start**. We compared the app's packets with the plugin's source code but haven't tried the two together in X-Plane.
+
+**In OpenTrack**, choose "UDP over network" as the input and use the same port.
+
 Homebrew users can run `brew install --cask raydeoliveira/tap/xrctl-head-tracker` instead.
 
 macOS blocks the first launch because the app is not notarized by Apple. Compare the ZIP with its line in `SHA256SUMS.txt`, open the app once, then choose **Open Anyway** under **System Settings → Privacy & Security**.
